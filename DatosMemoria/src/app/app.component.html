@@ -1,0 +1,94 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ title }}</h1>
+    <p>Gestiona tus viajes de manera sencilla</p>
+  </header>
+
+  <!-- Botón para mostrar/ocultar formulario -->
+  <button class="btn btn-primary" (click)="toggleFormulario()">
+    {{ mostrarFormulario ? 'Cancelar' : 'Agregar Nuevo Viaje' }}
+  </button>
+
+  <!-- Formulario -->
+  <form class="formulario" *ngIf="mostrarFormulario">
+    <h2>{{ editandoId !== null ? 'Editar Viaje' : 'Nuevo Viaje' }}</h2>
+    
+    <div class="form-group">
+      <label for="destino">Destino:</label>
+      <input 
+        type="text" 
+        id="destino" 
+        [(ngModel)]="destino" 
+        name="destino" 
+        placeholder="Ej: París"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="pais">País:</label>
+      <input 
+        type="text" 
+        id="pais" 
+        [(ngModel)]="pais" 
+        name="pais" 
+        placeholder="Ej: Francia"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="presupuesto">Presupuesto ($):</label>
+      <input 
+        type="number" 
+        id="presupuesto" 
+        [(ngModel)]="presupuesto" 
+        name="presupuesto" 
+        placeholder="Ej: 2500"
+        required
+      >
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-success" (click)="guardarViaje()">
+        {{ editandoId !== null ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">
+        Limpiar
+      </button>
+    </div>
+  </form>
+
+  <!-- Tabla de viajes -->
+  <div class="tabla-container" *ngIf="viajes.length > 0">
+    <h2>Mis Viajes</h2>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Destino</th>
+          <th>País</th>
+          <th>Presupuesto ($)</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let viaje of viajes" class="fila-viaje">
+          <td>{{ viaje.id }}</td>
+          <td>{{ viaje.destino }}</td>
+          <td>{{ viaje.pais }}</td>
+          <td>{{ viaje.presupuesto | number:'1.2-2' }}</td>
+          <td class="acciones">
+            <button class="btn btn-edit" (click)="editarViaje(viaje)">Editar</button>
+            <button class="btn btn-delete" (click)="eliminarViaje(viaje.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje cuando no hay viajes -->
+  <div class="mensaje-vacio" *ngIf="viajes.length === 0 && !mostrarFormulario">
+    <p>No hay viajes registrados aún. ¡Crea uno nuevo!</p>
+  </div>
+</div>
